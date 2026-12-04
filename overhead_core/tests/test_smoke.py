@@ -358,7 +358,7 @@ def test_manifests_and_client_files():
             assert m["render"]["warm_ahead_s"] == 150, (
                 "asks to be run ahead of a scheduled send"
             )
-        assert m["version"] == "0.14.1" and m["tesserae_compat"] == "1.x"
+        assert m["version"] == "0.14.2" and m["tesserae_compat"] == "1.x"
         if wid != "overhead_core":
             assert (ROOT / wid / "client.js").exists() and m["kind"] == "widget"
             names = [o["name"] for o in m["cell_options"]]
@@ -583,7 +583,7 @@ def test_photo_page_has_the_airframe_photograph_and_a_strip(tmp_path, offline):
     assert r["aircraft"][3]["sil"].endswith("light.svg")
     assert any("planespotters" in c for c in r["credits"]) and r[
         "attribution"
-    ].startswith("positions from adsb.lol")
+    ] == "positions from adsb.lol (https://www.adsb.lol)"
 
 
 def test_a_receiver_without_registrations_still_has_photographs(
@@ -1668,7 +1668,7 @@ def test_adsb_fi_answers_when_adsb_lol_is_down(tmp_path, offline, monkeypatch):
         "passed over while marked down"
     )
     r = cluster.fetch({**MELBOURNE, "pictures": "photos"}, SETTINGS, ctx=_ctx(tmp_path))
-    assert r["attribution"].startswith("positions from adsb.fi")
+    assert r["attribution"] == "positions from adsb.fi (https://adsb.fi)"
 
 
 # ----------------------------------------------------------------------
