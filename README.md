@@ -89,6 +89,6 @@ python3 overhead_core/tools/preview.py --data saved.json packing=voids   # draw 
 
 ## Credits and licence
 
-Positions from adsb.lol and adsb.fi (or radixwave, for adsb.win's network), routes from adsbdb, photographs from planespotters.net (each credited to its photographer), type pictures and visitors' references from Wikimedia Commons and NASA. Airline marks, when turned on, are fetched at render time and belong to the airlines; keep logos off on anything you publish. Details in [ATTRIBUTION.md](ATTRIBUTION.md).
+Positions from adsb.lol (https://www.adsb.lol) and adsb.fi (https://adsb.fi) (or radixwave, for adsb.win's network), routes from adsbdb, photographs from planespotters.net (each credited to its photographer), type pictures and visitors' references from Wikimedia Commons and NASA. Airline marks, when turned on, are fetched at render time and belong to the airlines; keep logos off on anything you publish. Details in [ATTRIBUTION.md](ATTRIBUTION.md).
 
 AGPL-3.0-or-later, apart from the Spiral and Voids packing in `overhead_core/static/pack.js`, adapted from Fugleramme (MIT, Arne Giacomo Munthe-Kaas).

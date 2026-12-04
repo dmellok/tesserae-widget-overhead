@@ -51,6 +51,12 @@ RECENT_ID = lambda r: str(r.get("hex") or r.get("reg") or r.get("cs") or "")
 
 WIDGETS = ("photo", "plate", "cluster", "scene")
 SOURCES = ("adsb_lol", "receiver", "radixwave")
+# The credit each community feed asks for. A rendered page cannot carry a link,
+# so the address is written out beside the name.
+FEED_CREDIT = {
+    "adsb.lol": "adsb.lol (https://www.adsb.lol)",
+    "adsb.fi": "adsb.fi (https://adsb.fi)",
+}
 RADII = ("5", "10", "15", "25", "35", "50", "80")
 ORDERS = ("nearest", "lowest", "highest", "largest", "fastest")
 PICTURES = ("photos", "paintings")
@@ -1300,7 +1306,7 @@ def fetch(
         status=status,
         credits=list(dict.fromkeys(credits))[:4],
         airborne=len(airborne),
-        attribution=f"positions from {feed or 'adsb.lol'}"
+        attribution=f"positions from {FEED_CREDIT.get(feed or 'adsb.lol', feed)}"
         if source == "adsb_lol"
         else "positions from radixwave (adsb.win)"
         if source == "radixwave"
