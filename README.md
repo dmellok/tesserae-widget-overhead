@@ -70,8 +70,8 @@ Everything is kept on your server: photographs, paintings, cut-outs and a ledger
 You need [Tesserae](https://github.com/dmellok/tesserae) 0.463 or later.
 
 1. Install the **Overhead** bundle from the Tesserae catalog, or copy the five folders (`overhead_core`, `overhead_photo`, `overhead_plate`, `overhead_cluster`, `overhead_scene`) into your plugins folder together.
-2. In **Settings › Plugins › Overhead Core**, give a contact (an email or a web page) for planespotters.net, whose API asks every application for one. For paintings, add a [fal.ai key](https://fal.ai/dashboard/keys). For positions from adsb.win's network, add a radixwave API key from [console.radixwave.com](https://console.radixwave.com/) and set the widget's **Positions from** to radixwave.
-3. Put an Overhead widget on a dashboard and pick a place and a radius. Without a fal.ai key it shows photographs.
+2. In **Settings › Plugins › Overhead Core**, give a contact (an email or a web page) for planespotters.net, whose API asks every application for one. For paintings, add a [fal.ai key](https://fal.ai/dashboard/keys), or set a painter under Tesserae's **Settings › Generative AI** (OpenAI, Gemini or a self-hosted image server). A small model on a self-hosted server does better with a short prompt of its own: **Painting prompt override** takes one. For positions from adsb.win's network, add a radixwave API key from [console.radixwave.com](https://console.radixwave.com/) and set the widget's **Positions from** to radixwave.
+3. Put an Overhead widget on a dashboard and pick a place and a radius. Without a painter it shows photographs.
 
 The paintings page is under **Widgets › Overhead Core**: what was painted today, every painting with the photograph it came from, repaint, delete, earlier versions and **Paint a plane** by registration.
 
