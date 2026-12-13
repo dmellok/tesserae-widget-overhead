@@ -4,7 +4,7 @@
   "name": "Overhead Core",
   "version": "0.14.2",
   "kind": "data",
-  "description": "The settings and the paintings page for the Overhead widgets (overhead_photo, overhead_plate, overhead_cluster, overhead_scene): the fal.ai key, the radixwave key, the daily limits, the contact for planespotters.net and the logo service. No widget of its own.",
+  "description": "The settings and the paintings page for the Overhead widgets (overhead_photo, overhead_plate, overhead_cluster, overhead_scene): the fal.ai key, a prompt of your own, the radixwave key, the daily limits, the contact for planespotters.net and the logo service. No widget of its own.",
   "icon": "ph-airplane-tilt",
   "supports": {
     "sizes": []
@@ -20,6 +20,13 @@
       "secret": true,
       "default": "",
       "help": "With a key the widgets can paint each aircraft from its own photograph, at about US$0.04 a painting, once per airframe and style. Get one at https://fal.ai/dashboard/keys; it is only sent to fal.run. Without one the widgets show photographs."
+    },
+    {
+      "name": "prompt_override",
+      "type": "textarea",
+      "label": "Painting prompt override",
+      "default": "",
+      "help": "Leave empty for the built-in prompt, which is written for Nano Banana. A whole prompt of your own replaces it for every aircraft painting, which suits a smaller model on your own image server. These are filled in: {typ} the type, {reg} the registration, {air} the operator, {style} the chosen style's description (some styles name a palette, which a small model may follow over the livery's own colours). For example: Redraw this exact {typ} as a mid-century airline poster illustration: flat confident shapes, crisp edges, a fine dark outline. Show only the aircraft, in flight high in the air, its wheels retracted and hidden (no landing gear visible), isolated on a pure flat white background with no texture, shadow or horizon. Keep the livery exactly as in the photo: the same colours, the same large lettering and logos in the same places. No border, no frame, no other text."
     },
     {
       "name": "radixwave_api_key",
