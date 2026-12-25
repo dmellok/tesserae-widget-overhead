@@ -2031,7 +2031,7 @@ def make(job: Any) -> tuple[bytes, dict[str, Any]]:
         if j.get("ufo") and j.get("by") == "your own picture"
         else f"painted by {label} from a picture by {j.get('by') or 'a Commons contributor'} (Wikimedia Commons, {j.get('lic') or 'open licence'})"
         if j.get("ufo")
-        else f"painted by {label} from a photograph by {j.get('by') or 'a planespotter'} (planespotters.net)"
+        else f"painted by {label} from a photograph by {j.get('by') or 'a planespotter'} ({j.get('site') or 'planespotters.net'})"
     )
     meta = {
         "reg": j.get("reg"),

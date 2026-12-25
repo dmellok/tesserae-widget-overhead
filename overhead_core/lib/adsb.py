@@ -56,6 +56,12 @@ ADSBDB_AIRCRAFT = "https://api.adsbdb.com/v0/aircraft/{key}"
 PLANESPOTTERS = "https://api.planespotters.net/pub/photos/reg/{reg}"
 # by the ICAO 24-bit address, for a receiver whose aircraft.json carries no registration
 PLANESPOTTERS_HEX = "https://api.planespotters.net/pub/photos/hex/{hex}"
+# the airframe's photograph from airport-data.com, asked when planespotters.net gives none or
+# turns the widget away (its API is closed to new users for now): by registration, else by address
+AIRPORT_DATA = "https://airport-data.com/api/ac_thumb.json?{q}&n=1"
+AIRPORT_DATA_FULL = "https://image.airport-data.com/aircraft/{id}.jpg"
+AIRPORT_DATA_SITE = "airport-data.com"
+PLANESPOTTERS_SITE = "planespotters.net"
 # a photograph of the type, for an airframe planespotters.net has none of: the lead picture of the type's
 # Wikipedia article, with its author and licence from Commons
 WIKIPEDIA = "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=name&{q}"
@@ -635,10 +641,45 @@ def airframe_of(reg: str, data_dir: Path, ua: str) -> dict[str, str]:
     return out
 
 
+def _airport_data_photo(reg: str, hexid: str, ua: str) -> tuple[dict[str, str], bool]:
+    """({src, thumb, by, link, w, h, site}, answered) from airport-data.com; {} when it has
+    no photograph of the airframe. ``answered`` is False when it could not be asked."""
+    if reg:
+        q = urllib.parse.urlencode({"r": reg})
+    elif hexid and not hexid.startswith("~"):
+        q = urllib.parse.urlencode({"m": hexid})
+    else:
+        return {}, True
+    data, err = N.get_json(AIRPORT_DATA.format(q=q), ua=ua, timeout=4)
+    if data is None:
+        return {}, err == "HTTP 404"  # its answer for an airframe it has no photograph of
+    try:
+        p = data["data"][0]
+        thumb, link = str(p["image"]), str(p.get("link") or "")
+    except (KeyError, TypeError, IndexError):
+        return {}, True
+    if not thumb.startswith("https://"):
+        return {}, True
+    # the full picture is kept under the number its page ends in
+    m = re.search(r"/aircraft/photo/(\d+)$", link)
+    return {
+        "src": AIRPORT_DATA_FULL.format(id=m.group(1)) if m else thumb, "thumb": thumb,
+        "by": str(p.get("photographer") or ""), "link": link, "w": "", "h": "", "site": AIRPORT_DATA_SITE,
+    }, True
+
+
+def photo_site(photo: Any) -> str:
+    """Where a photograph came from, for its credit: planespotters.net unless it says otherwise."""
+    site = str(photo.get("site") or "") if isinstance(photo, dict) else ""
+    return site or PLANESPOTTERS_SITE
+
+
 def photo_of(reg: str, data_dir: Path, ua: str, hexid: str = "") -> dict[str, str]:
     """{src, thumb, by, link, w, h} for the airframe's photograph on
     planespotters.net (by its registration, else its ICAO 24-bit address),
-    kept a month; {} when it has none."""
+    kept a month; {} when it has none. When planespotters.net has none, or
+    turns the widget away, airport-data.com is asked, and its photograph
+    carries ``site`` for the credit."""
     reg = (reg or "").strip().upper()
     hexid = (hexid or "").strip().upper()
     if reg:
@@ -661,10 +702,19 @@ def photo_of(reg: str, data_dir: Path, ua: str, hexid: str = "") -> dict[str, st
         }
     except (KeyError, TypeError, IndexError):
         photo = {}
-    if data is not None:
+    answered = True
+    if not photo and (data is not None or err == "auth"):
+        photo, answered = _airport_data_photo(reg, hexid, ua)
+    if data is not None and answered:
         N.write(cache, json.dumps({"at": time.time(), "photo": photo}).encode())
+    elif data is not None:
+        # planespotters.net has none and airport-data.com could not be asked: both again in an hour
+        N.write(cache, json.dumps({"at": time.time() - PHOTO_S + 3600, "photo": {}}).encode())
     elif err == "auth":
-        N.write(cache, json.dumps({"at": time.time() - PHOTO_S + 3600, "photo": {}, "why": "auth"}).encode())
+        # turned away: a photograph from airport-data.com is kept the month; with none, both are
+        # asked again in a day, not every hour
+        again = PHOTO_S if photo else 86400
+        N.write(cache, json.dumps({"at": time.time() - PHOTO_S + again, "photo": photo, "why": "auth"}).encode())
     return photo
 
 

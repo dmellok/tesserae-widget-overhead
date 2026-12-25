@@ -1086,6 +1086,7 @@ def fetch(
                 "photo": photo.get("src") or "",
                 "by": photo.get("by") or "",
                 "link": photo.get("link") or "",
+                "site": photo.get("site") or "",
                 "aspect": "4:3",
             }
             payload["prompt"] = own_prompt
@@ -1192,7 +1193,7 @@ def fetch(
                     "src": src,
                     "kind": "photo",
                     "whole": True,
-                    "credit": f"photo by {photo.get('by') or 'a planespotter'} (planespotters.net)",
+                    "credit": f"photo by {photo.get('by') or 'a planespotter'} ({A.photo_site(photo)})",
                     "aspect": N.aspect_of(src),
                     "link": photo.get("link") or "",
                 }
