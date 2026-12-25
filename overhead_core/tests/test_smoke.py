@@ -2946,6 +2946,10 @@ def test_a_prompt_override_replaces_the_built_in_prompt() -> None:
     # a stray brace does not break painting: the prompt goes as typed
     job["prompt"] = "Draw {typ"
     assert P.prompt_for(job) == "Draw {typ"
+    # nor does reaching into a placeholder
+    for typed in ("Draw {typ.x}", "Draw {typ[x]}", "Draw {typ[0]} {0}"):
+        job["prompt"] = typed
+        assert P.prompt_for(job) == typed
 
 
 def test_the_core_offers_the_prompt_override() -> None:

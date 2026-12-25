@@ -1165,7 +1165,9 @@ def own_prompt(job: dict[str, Any], how: str) -> str:
     if not tmpl or job.get("ufo"):
         return ""
     air = str(job.get("air") or "").strip()
-    with contextlib.suppress(ValueError, IndexError):
+    # {typ.x} raises AttributeError and {typ[x]} TypeError: any of them, and the
+    # prompt goes as typed
+    with contextlib.suppress(ValueError, IndexError, KeyError, AttributeError, TypeError):
         return tmpl.format_map(
             _Blank(
                 typ=job.get("typ") or "aircraft",
