@@ -358,7 +358,7 @@ def test_manifests_and_client_files():
             assert m["render"]["warm_ahead_s"] == 150, (
                 "asks to be run ahead of a scheduled send"
             )
-        assert m["version"] == "0.14.2" and m["tesserae_compat"] == "1.x"
+        assert m["version"] == "0.15.0" and m["tesserae_compat"] == "1.x"
         if wid != "overhead_core":
             assert (ROOT / wid / "client.js").exists() and m["kind"] == "widget"
             names = [o["name"] for o in m["cell_options"]]
@@ -2967,3 +2967,88 @@ def test_a_queued_painting_uses_the_override_saved_since(tmp_path):
     assert P.prompt_for(j) == "Draw the Airbus A320 of Eurowings"
     P.remember_prompt(tmp_path, "")
     assert P.current_prompt(tmp_path, "old") == ""
+
+
+# -- airport-data.com, when planespotters.net gives no photograph -------------
+
+
+def _photo_sources(monkeypatch, spotters, airport):
+    """N.http answering for the two photograph sources; returns the addresses asked."""
+    asked: list[str] = []
+
+    def http(url, *a, **k):
+        asked.append(url)
+        got = spotters if "api.planespotters.net" in url else airport
+        return (json.dumps(got).encode(), None) if isinstance(got, dict) else (None, got)
+
+    monkeypatch.setattr(N, "http", http)
+    return asked
+
+
+_AIRPORT_DATA = {
+    "status": 200,
+    "count": 1,
+    "data": [
+        {
+            "image": "https://airport-data.com/images/aircraft/thumbnails/001/852/001852577.jpg",
+            "link": "https://airport-data.com/aircraft/photo/001852577",
+            "photographer": "B. Watcher",
+        }
+    ],
+}
+
+
+def test_airport_data_is_asked_when_planespotters_turns_the_widget_away(tmp_path, monkeypatch):
+    asked = _photo_sources(monkeypatch, "auth", _AIRPORT_DATA)
+    got = A.photo_of("VH-ABC", tmp_path, "ua", "7C4B1A")
+    assert got["src"] == "https://image.airport-data.com/aircraft/001852577.jpg"
+    assert got["by"] == "B. Watcher" and got["site"] == "airport-data.com"
+    assert got["link"].endswith("/aircraft/photo/001852577")
+    assert A.photo_site(got) == "airport-data.com" and A.photo_site({"src": "x"}) == "planespotters.net"
+    assert any("ac_thumb.json?r=VH-ABC" in u for u in asked)
+    # kept: nothing is asked the second time
+    asked.clear()
+    assert A.photo_of("VH-ABC", tmp_path, "ua", "7C4B1A") == got and asked == []
+
+
+def test_airport_data_is_asked_when_planespotters_has_no_photograph(tmp_path, monkeypatch):
+    asked = _photo_sources(monkeypatch, {"photos": []}, _AIRPORT_DATA)
+    got = A.photo_of("", tmp_path, "ua", "7C4B1A")
+    assert got["site"] == "airport-data.com" and any("ac_thumb.json?m=7C4B1A" in u for u in asked)
+
+
+def test_planespotters_own_photograph_is_not_asked_of_anyone_else(tmp_path, monkeypatch):
+    spotters = {
+        "photos": [
+            {
+                "thumbnail": {"src": "https://t.plnspttrs.net/1_t.jpg"},
+                "thumbnail_large": {"src": "https://t.plnspttrs.net/1.jpg", "size": {"width": 420, "height": 280}},
+                "photographer": "A. Spotter",
+                "link": "https://www.planespotters.net/photo/1/VH-ABC",
+            }
+        ]
+    }
+    asked = _photo_sources(monkeypatch, spotters, _AIRPORT_DATA)
+    got = A.photo_of("VH-ABC", tmp_path, "ua")
+    assert got["by"] == "A. Spotter" and "site" not in got
+    assert not any("airport-data.com" in u for u in asked)
+
+
+def test_turned_away_with_no_photograph_anywhere_is_asked_again_in_a_day(tmp_path, monkeypatch):
+    asked = _photo_sources(monkeypatch, "auth", "HTTP 404")
+    assert A.photo_of("VH-ABC", tmp_path, "ua") == {}
+    kept = json.loads((tmp_path / "photos" / f"{N.slug('VH-ABC')}.json").read_text())
+    left = A.PHOTO_S - (time.time() - kept["at"])
+    assert kept["why"] == "auth" and 86000 < left <= 86400, "a day, not an hour"
+    asked.clear()
+    assert A.photo_of("VH-ABC", tmp_path, "ua") == {} and asked == []
+
+
+def test_airport_data_out_of_reach_is_asked_again_in_an_hour(tmp_path, monkeypatch):
+    asked = _photo_sources(monkeypatch, {"photos": []}, "unreachable")
+    assert A.photo_of("VH-ABC", tmp_path, "ua") == {}
+    kept = json.loads((tmp_path / "photos" / f"{N.slug('VH-ABC')}.json").read_text())
+    left = A.PHOTO_S - (time.time() - kept["at"])
+    assert 3500 < left <= 3600, "an hour, not the month a plain 'none' is kept"
+    asked.clear()
+    assert A.photo_of("VH-ABC", tmp_path, "ua") == {} and asked == []

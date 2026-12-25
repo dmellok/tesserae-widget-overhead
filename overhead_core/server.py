@@ -185,7 +185,7 @@ def blueprint() -> Any:
         photo = A.photo_of(reg, dd, ua)
         if not photo.get("src"):
             return (
-                f"planespotters.net has no photograph of {reg}, so there is nothing to paint it from."
+                f"There is no photograph of {reg} on planespotters.net or airport-data.com, so there is nothing to paint it from."
                 + (" It is kept on its own all the same." if own else ""),
                 "warn",
             )
@@ -228,6 +228,7 @@ def blueprint() -> Any:
             "photo": photo.get("src") or "",
             "by": photo.get("by") or "",
             "link": photo.get("link") or "",
+            "site": photo.get("site") or "",
             "aspect": "4:3",
             "prompt": str(st.get("prompt_override") or "").strip()[:4000],
         }
