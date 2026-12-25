@@ -1130,9 +1130,61 @@ def fleet_key(
     )
 
 
+class _Blank(dict):  # type: ignore[type-arg]
+    """A placeholder nobody filled in is left as it was typed."""
+
+    def __missing__(self, name: str) -> str:
+        return "{" + name + "}"
+
+
+PROMPT_FILE = "prompt_override.txt"
+
+
+def remember_prompt(data_dir: Path, text: str) -> None:
+    """Keep the operator's current prompt override where the painter reads it,
+    so a painting queued or held before it was set or changed still uses it."""
+    path = Path(data_dir) / PROMPT_FILE
+    text = str(text or "").strip()[:4000]
+    with contextlib.suppress(OSError):
+        if (path.read_text(encoding="utf-8") if path.exists() else None) == text:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+
+def current_prompt(data_dir: Path, fallback: str) -> str:
+    """The override as last saved by a render, else what the job carried."""
+    with contextlib.suppress(OSError):
+        return (Path(data_dir) / PROMPT_FILE).read_text(encoding="utf-8")
+    return fallback
+
+
+def own_prompt(job: dict[str, Any], how: str) -> str:
+    """The operator's prompt override with the aircraft filled in, or empty."""
+    tmpl = str(job.get("prompt") or "").strip()
+    if not tmpl or job.get("ufo"):
+        return ""
+    air = str(job.get("air") or "").strip()
+    # {typ.x} raises AttributeError and {typ[x]} TypeError: any of them, and the
+    # prompt goes as typed
+    with contextlib.suppress(ValueError, IndexError, KeyError, AttributeError, TypeError):
+        return tmpl.format_map(
+            _Blank(
+                typ=job.get("typ") or "aircraft",
+                reg=job.get("reg") or job.get("from_reg") or "",
+                air="" if air.lower() == "private" else air,
+                style=how,
+            )
+        )
+    return tmpl
+
+
 def prompt_for(job: dict[str, Any]) -> str:
     _label, how = style_of(job.get("style"))
     how = str(job.get("how") or how).replace("{kind}", "aircraft")
+    own = own_prompt(job, how)
+    if own:
+        return own
     if job.get("ufo"):
         cid = str(job["ufo"]) if str(job["ufo"]) in UFOS else "saucer"
         what = UFOS[cid][1]
@@ -1893,7 +1945,8 @@ def make(job: Any) -> tuple[bytes, dict[str, Any]]:
     """One painting, on a worker thread: the prompt from the payload, the
     reference pictures handed over inline, the picture from fal.ai through
     the collection's budget. Raises ArtworkError with why not."""
-    j = job.payload
+    j = dict(job.payload)
+    j["prompt"] = current_prompt(job.data_dir, str(j.get("prompt") or ""))
     photo = str(j.get("photo") or "")
     generic = bool(j.get("generic"))
     t2i = (bool(j.get("ufo")) or generic) and not photo

@@ -2923,3 +2923,47 @@ def test_the_last_seen_keep_a_specific_type_when_a_closer_poll_is_generic(tmp_pa
     # a later specific type still replaces an earlier one
     log.note([{**row, "km": 2.0, "typ": "Cessna 172S"}], S.RECENT_ID, now=1120)
     assert log.last(now=1150)[0]["typ"] == "Cessna 172S"
+
+
+# -- the prompt override (Overhead Core's settings) ---------------------------
+
+
+def test_a_prompt_override_replaces_the_built_in_prompt() -> None:
+    job = {
+        "reg": "HA-LVA",
+        "typ": "Airbus A321neo",
+        "air": "Wizz Air",
+        "style": "poster",
+        "photo": "x",
+        "prompt": "Redraw this {typ} of {air}, {reg}, as {style}. Keep {unknown}.",
+    }
+    got = P.prompt_for(job)
+    assert got.startswith("Redraw this Airbus A321neo of Wizz Air, HA-LVA, as a vintage")
+    assert got.endswith("Keep {unknown}.")  # an unknown placeholder stays as typed
+    assert "The photograph is the authority" not in got
+    job["prompt"] = ""
+    assert "The photograph is the authority" in P.prompt_for(job)
+    # a stray brace does not break painting: the prompt goes as typed
+    job["prompt"] = "Draw {typ"
+    assert P.prompt_for(job) == "Draw {typ"
+    # nor does reaching into a placeholder
+    for typed in ("Draw {typ.x}", "Draw {typ[x]}", "Draw {typ[0]} {0}"):
+        job["prompt"] = typed
+        assert P.prompt_for(job) == typed
+
+
+def test_the_core_offers_the_prompt_override() -> None:
+    manifest = json.loads((ROOT / "overhead_core" / "plugin.json").read_text())
+    field = next(f for f in manifest["settings"] if f["name"] == "prompt_override")
+    assert field["type"] == "textarea" and field["default"] == ""
+
+
+def test_a_queued_painting_uses_the_override_saved_since(tmp_path):
+    """A painting held or queued before the override was set paints with the one saved now."""
+    job = {"photo": "", "typ": "Airbus A320", "reg": "D-AIUD", "air": "Eurowings"}
+    assert P.current_prompt(tmp_path, "") == ""
+    P.remember_prompt(tmp_path, "Draw the {typ} of {air}")
+    j = {**job, "prompt": P.current_prompt(tmp_path, "")}
+    assert P.prompt_for(j) == "Draw the Airbus A320 of Eurowings"
+    P.remember_prompt(tmp_path, "")
+    assert P.current_prompt(tmp_path, "old") == ""

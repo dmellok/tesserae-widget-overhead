@@ -636,6 +636,9 @@ def fetch(
         ctx, settings, subject=subject_id(options)
     )  # Tesserae's store, budget, queue and hold
     fal_key = art.key
+    # the operator's own prompt, for every aircraft painting (Overhead Core's settings)
+    own_prompt = str(settings.get("prompt_override") or "").strip()[:4000]
+    P.remember_prompt(data_dir, own_prompt)
     # the gaps in the cut-outs: cheap, and started even from a preview, a few at a time
     masks = (
         P.MASKS.open({**ctx, "settled": True}, settings, subject=subject_id(options))
@@ -1085,6 +1088,7 @@ def fetch(
                 "link": photo.get("link") or "",
                 "aspect": "4:3",
             }
+            payload["prompt"] = own_prompt
             if photo.get(
                 "src"
             ):  # nothing is asked for without a photograph to paint from
@@ -1143,6 +1147,7 @@ def fetch(
                     "link": tp.get("link") or "",
                     "aspect": "4:3",
                 }
+                payload["prompt"] = own_prompt
                 got = art.request(
                     key, payload, title=f"{r['typ']}, {air or 'private'}: any airframe"
                 )
