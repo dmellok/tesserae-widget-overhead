@@ -221,5 +221,12 @@ for wid, w in WIDGETS.items():
     }
     names = [o["name"] for o in manifest["cell_options"]]
     assert len(names) == len(set(names)), wid
+    # A widget's native face is declared by hand beside its scene files
+    # (overhead_cluster/native/): keep the block the file on disk has.
+    path = ROOT / wid / "plugin.json"
+    if path.is_file():
+        native = json.loads(path.read_text(encoding="utf-8")).get("native")
+        if native is not None:
+            manifest["native"] = native
     (ROOT / wid / "plugin.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(wid, len(names), "options")
