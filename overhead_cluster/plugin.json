@@ -1480,5 +1480,194 @@
         "label": "Aircraft shown"
       }
     ]
+  },
+  "native": {
+    "every": 30,
+    "options": {
+      "radius_km": "25",
+      "period": "now",
+      "order": "nearest",
+      "count": 12,
+      "empty_sky": "message",
+      "pictures": "paintings",
+      "style": "watercolour",
+      "layout": "chart",
+      "kept_art": true,
+      "include_ground": false
+    },
+    "fields": {
+      "flights": {
+        "field": "aircraft",
+        "convert": {
+          "limit": 3
+        },
+        "rows": {
+          "cls": {
+            "field": "cls",
+            "convert": {
+              "map": {
+                "jet": "jet",
+                "wide": "wide",
+                "prop": "prop",
+                "light": "light",
+                "heli": "heli"
+              },
+              "else": "jet"
+            }
+          },
+          "key": "hex",
+          "flight": "cs",
+          "model": {
+            "field": "plate_label",
+            "convert": {
+              "truncate": 29
+            }
+          },
+          "route": {
+            "field": "route_text",
+            "convert": {
+              "truncate": 30
+            }
+          },
+          "alt": "alt_text",
+          "where": "where",
+          "art": {
+            "field": "pic.kind",
+            "convert": {
+              "map": {
+                "painting": true,
+                "plate": true,
+                "photo": true,
+                "generated": true
+              },
+              "else": false
+            }
+          },
+          "air": {
+            "field": "air",
+            "convert": {
+              "truncate": 20
+            }
+          }
+        },
+        "bytes": 1840
+      },
+      "marks": {
+        "field": "aircraft",
+        "convert": {
+          "limit": 12
+        },
+        "rows": {
+          "key": "hex",
+          "b": {
+            "field": "dir"
+          },
+          "d": {
+            "field": "km"
+          }
+        },
+        "bytes": 860
+      },
+      "count": {
+        "field": "shown",
+        "bytes": 12
+      },
+      "state": {
+        "field": "state",
+        "bytes": 24
+      },
+      "title": {
+        "field": "title",
+        "convert": {
+          "truncate": 19
+        },
+        "bytes": 154
+      },
+      "time": {
+        "field": "time",
+        "bytes": 16
+      },
+      "date": {
+        "field": "date",
+        "bytes": 40
+      },
+      "plate0": {
+        "field": "aircraft[0].pic.src",
+        "picture": true,
+        "over": "black"
+      },
+      "plate1": {
+        "field": "aircraft[1].pic.src",
+        "picture": true,
+        "over": "black"
+      },
+      "plate2": {
+        "field": "aircraft[2].pic.src",
+        "picture": true,
+        "over": "black"
+      }
+    },
+    "faces": [
+      {
+        "kind": "card",
+        "file": "native/card.json",
+        "min": [
+          358,
+          196
+        ],
+        "glass": [
+          "lcd",
+          "ink4",
+          "ink6",
+          "ink2"
+        ]
+      },
+      {
+        "kind": "page",
+        "file": "native/square.json",
+        "min": [
+          456,
+          444
+        ],
+        "glass": [
+          "lcd",
+          "ink4",
+          "ink6",
+          "ink2"
+        ]
+      },
+      {
+        "kind": "page",
+        "file": "native/page.json",
+        "min": [
+          758,
+          444
+        ],
+        "glass": [
+          "lcd",
+          "ink4",
+          "ink6",
+          "ink2"
+        ]
+      },
+      {
+        "kind": "page",
+        "file": "native/large.json",
+        "min": [
+          754,
+          444
+        ],
+        "glass": [
+          "lcd",
+          "ink4",
+          "ink6",
+          "ink2"
+        ],
+        "pixels": [
+          1152,
+          720
+        ]
+      }
+    ]
   }
 }

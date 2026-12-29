@@ -99,6 +99,18 @@ class _NoArt:
         return None
 
 
+class KeptArt(_NoArt):
+    """Read the collection without opening a queue or resuming paid work."""
+
+    def __init__(self, folder: Path) -> None:
+        super().__init__()
+        self.c = ART
+        self.data_dir = folder
+
+    def url(self, key: str, **options: Any) -> str:
+        return self.c.url(key, self.data_dir, **options)
+
+
 class _NoArtwork:
     """The collection on an older Tesserae: it opens to _NoArt and answers
     nothing to everything else (the paintings page does not exist there)."""

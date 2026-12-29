@@ -632,9 +632,10 @@ def fetch(
     P.adopt_old_install(
         data_dir
     )  # a 0.1.x install's gen/ folder becomes the collection's, once
-    art = P.ART.open(
+    kept_only = options.get("kept_art") is True
+    art = P.KeptArt(data_dir) if kept_only else P.ART.open(
         ctx, settings, subject=subject_id(options)
-    )  # Tesserae's store, budget, queue and hold
+    )
     fal_key = art.key
     # the operator's own prompt, for every aircraft painting (Overhead Core's settings)
     own_prompt = str(settings.get("prompt_override") or "").strip()[:4000]
@@ -642,7 +643,7 @@ def fetch(
     # the gaps in the cut-outs: cheap, and started even from a preview, a few at a time
     masks = (
         P.MASKS.open({**ctx, "settled": True}, settings, subject=subject_id(options))
-        if P.MASKS is not None and str(options.get("pictures") or "") == "paintings"
+        if not kept_only and P.MASKS is not None and str(options.get("pictures") or "") == "paintings"
         else None
     )
 
@@ -922,7 +923,7 @@ def fetch(
             r["cs"], r["reg"], (got["route"] or {}).get("airline") or "", owner
         )
         got["iata"], got["air"] = iata, air
-        got["photo"] = A.photo_of(r["reg"], data_dir, ua, r.get("hex") or "")
+        got["photo"] = {} if kept_only else A.photo_of(r["reg"], data_dir, ua, r.get("hex") or "")
         # none of the airframe: a photograph of its type to paint it from
         got["type_photo"] = (
             A.type_photo(r["code"], r["typ"], data_dir, ua)
@@ -1018,7 +1019,30 @@ def fetch(
     for r in shown:
         photo = r.get("photo") or {}
         pic: dict[str, Any] | None = None
-        if pictures == "paintings" and r.get("ufo"):
+        if kept_only and not r.get("ufo"):
+            # Match a saved profile, then a fleet or type painting. Never
+            # request a new painting or substitute another aircraft.
+            r["plate_label"] = " · ".join(filter(None, (r["typ"], r["reg"])))
+            air = r["air"] if r["air"] != "private" else ""
+            typ = r["code"] or r["typ"]
+            r["view"] = view_for(layout, view, views, facing, r["reg"] or r["cs"], bank)
+            gear = A.gear_of(r["cls"], r["code"])
+            for look in dict.fromkeys((style, "watercolour", "poster")):
+                keys = (
+                    P.key_for(r["reg"] or r["cs"], look, backdrop, r["view"], model, sky, fidelity, gear),
+                    P.fleet_key(typ, air, look, backdrop, r["view"], model, sky, fidelity, gear),
+                    P.type_key(typ, air, look, backdrop, r["view"], model, sky, fidelity),
+                )
+                for key in keys:
+                    # Keep native detail for the closest profile on a wide page.
+                    pic = P.picture(art, key, HERO_PX if r is shown[0] else px, panel, False)
+                    if pic:
+                        break
+                if pic:
+                    break
+            if pic and pic.get("credit"):
+                credits.append(pic["credit"])
+        elif pictures == "paintings" and r.get("ufo"):
             key = P.ufo_key(r["ufo"], style)
             ref = P.ref_for(r["ufo"], P.own_refs(settings.get("visitor_refs")))
             payload = {
@@ -1042,7 +1066,7 @@ def fetch(
                 else None
             )
             continue
-        if pictures == "paintings":
+        if not kept_only and pictures == "paintings":
             gear = A.gear_of(r["cls"], r["code"])
             air = r["air"] if r["air"] != "private" else ""
             # one painting for the fleet: every airframe of this type in this livery shares it,
