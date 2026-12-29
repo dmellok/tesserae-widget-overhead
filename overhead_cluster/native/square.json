@@ -1,0 +1,668 @@
+{
+  "type": "box",
+  "fill": "#000000",
+  "radius": 0,
+  "children": [
+    {
+      "type": "box",
+      "w": 452,
+      "h": 444,
+      "children": [
+        {
+          "type": "text",
+          "text": "OVERHEAD",
+          "x": 0,
+          "y": 7,
+          "font_size": 14,
+          "color": "#FFFFFF",
+          "font": "semibold",
+          "tabular": true,
+          "paper": {
+            "color": "#FFFFFF"
+          },
+          "letter_space": 2
+        },
+        {
+          "type": "text",
+          "bind": "title",
+          "x": 135,
+          "y": 6,
+          "font_size": 17,
+          "color": "#B3B9BE",
+          "font": "semibold",
+          "tabular": true,
+          "paper": {
+            "color": "#FFFFFF"
+          },
+          "w": 125,
+          "h": 23
+        },
+        {
+          "type": "text",
+          "bind": "time",
+          "x": 0,
+          "y": 2,
+          "font_size": 23,
+          "color": "#FFFFFF",
+          "font": "display",
+          "tabular": true,
+          "paper": {
+            "color": "#FFFFFF"
+          },
+          "align": "right",
+          "anchor": "top-right"
+        },
+        {
+          "type": "text",
+          "text": "25 km",
+          "x": -91,
+          "y": 7,
+          "font_size": 15,
+          "color": "#B3B9BE",
+          "font": "regular",
+          "tabular": true,
+          "paper": {
+            "color": "#FFFFFF"
+          },
+          "align": "right",
+          "anchor": "top-right"
+        },
+        {
+          "type": "box",
+          "w": 452,
+          "h": 1,
+          "children": [],
+          "x": 0,
+          "y": 39,
+          "fill": "#343739",
+          "paper": {
+            "fill": "#FFFFFF"
+          }
+        },
+        {
+          "type": "each",
+          "w": 452,
+          "h": 444,
+          "bind": "flights",
+          "max": 2,
+          "place": {
+            "x": [226, 226],
+            "y": [144, 348],
+            "by": "$.key",
+            "ease": 800,
+            "fade": 800
+          },
+          "item": {
+            "type": "box",
+            "w": 452,
+            "h": 194,
+            "children": [
+              {
+                "type": "image",
+                "x": 0,
+                "y": 0,
+                "w": 345,
+                "h": 109,
+                "bind": "plate0",
+                "frame": false,
+                "when": "$.art"
+              },
+              {
+                "type": "text",
+                "bind": "$.flight",
+                "x": 0,
+                "y": 110,
+                "font_size": 25,
+                "color": "#FFB859",
+                "font": "display",
+                "tabular": true,
+                "paper": {
+                  "color": "#FFFFFF"
+                }
+              },
+              {
+                "type": "text",
+                "bind": "$.model",
+                "x": 0,
+                "y": 114,
+                "font_size": 16,
+                "color": "#B3B9BE",
+                "font": "regular",
+                "tabular": true,
+                "paper": {
+                  "color": "#FFFFFF"
+                },
+                "align": "right",
+                "anchor": "top-right",
+                "w": 215,
+                "h": 20
+              },
+              {
+                "type": "text",
+                "bind": "$.route",
+                "x": 0,
+                "y": 142,
+                "font_size": 16,
+                "color": "#FFFFFF",
+                "font": "semibold",
+                "tabular": true,
+                "paper": {
+                  "color": "#FFFFFF"
+                },
+                "w": 452,
+                "h": 23
+              },
+              {
+                "type": "text",
+                "bind": "$.alt",
+                "x": 0,
+                "y": 169,
+                "font_size": 15,
+                "color": "#B3B9BE",
+                "font": "regular",
+                "tabular": true,
+                "paper": {
+                  "color": "#FFFFFF"
+                }
+              },
+              {
+                "type": "text",
+                "bind": "$.where",
+                "x": 0,
+                "y": 169,
+                "font_size": 15,
+                "color": "#FFFFFF",
+                "font": "semibold",
+                "tabular": true,
+                "paper": {
+                  "color": "#FFFFFF"
+                },
+                "align": "right",
+                "anchor": "top-right"
+              },
+              {
+                "type": "box",
+                "w": 345,
+                "h": 109,
+                "children": [
+                  {
+                    "type": "box",
+                    "w": 256,
+                    "h": 65,
+                    "children": [
+                      {"type": "polygon", "w": 256, "h": 65, "points": [[0, 45], [4, 40], [13, 37], [22, 29], [35, 27], [195, 27], [205, 25], [234, 0], [244, 0], [237, 26], [254, 23], [256, 25], [236, 32], [203, 43], [178, 47], [32, 50], [12, 49], [3, 47]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 256, "h": 65, "points": [[103, 41], [171, 15], [186, 13], [133, 44], [123, 55], [95, 55], [93, 51], [93, 44]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                    ],
+                    "anchor": "center",
+                    "y": -14,
+                    "when": "$.cls",
+                    "is": "jet"
+                  },
+                  {
+                    "type": "box",
+                    "w": 325,
+                    "h": 65,
+                    "children": [
+                      {"type": "polygon", "w": 325, "h": 65, "points": [[0, 47], [2, 43], [12, 38], [21, 30], [39, 27], [243, 27], [255, 24], [289, 0], [306, 0], [295, 26], [324, 21], [323, 25], [295, 37], [243, 50], [214, 55], [53, 56], [20, 55], [5, 51]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 325, "h": 65, "points": [[128, 46], [232, 12], [225, 20], [173, 44], [160, 62], [149, 65], [126, 65], [123, 61], [123, 52]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 325, "h": 65, "points": [[176, 43], [199, 43], [197, 57], [190, 60], [175, 60], [173, 53]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                    ],
+                    "anchor": "center",
+                    "y": -14,
+                    "when": "$.cls",
+                    "is": "wide"
+                  },
+                  {
+                    "type": "box",
+                    "w": 219,
+                    "h": 65,
+                    "children": [
+                      {"type": "polygon", "w": 219, "h": 65, "points": [[0, 48], [7, 43], [17, 40], [27, 34], [40, 32], [157, 32], [170, 28], [192, 1], [219, 0], [217, 4], [203, 6], [198, 30], [204, 32], [151, 47], [132, 51], [24, 53], [5, 51]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 219, "h": 65, "points": [[57, 32], [64, 28], [99, 28], [132, 21], [137, 22], [110, 31], [123, 54], [106, 52], [88, 39], [63, 39]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 219, "h": 65, "points": [[56, 6], [59, 4], [60, 32], [59, 64], [56, 63], [55, 32]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 219, "h": 65, "points": [[48, 34], [55, 30], [71, 29], [79, 38], [55, 38]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                    ],
+                    "anchor": "center",
+                    "y": -14,
+                    "when": "$.cls",
+                    "is": "prop"
+                  },
+                  {
+                    "type": "box",
+                    "w": 152,
+                    "h": 65,
+                    "children": [
+                      {"type": "polygon", "w": 152, "h": 65, "points": [[0, 36], [8, 31], [32, 29], [47, 16], [73, 16], [91, 26], [123, 28], [139, 4], [147, 4], [145, 28], [152, 28], [152, 30], [130, 34], [67, 42], [54, 47], [15, 43], [8, 39]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 152, "h": 65, "points": [[25, 13], [109, 13], [103, 17], [72, 19], [50, 42], [46, 42], [63, 18], [26, 17]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 152, "h": 65, "points": [[6, 14], [8, 18], [8, 54], [6, 57]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 152, "h": 65, "points": [[16, 41], [19, 42], [22, 53], [27, 53], [27, 57], [16, 57], [16, 53], [20, 53]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 152, "h": 65, "points": [[51, 46], [57, 46], [64, 53], [68, 53], [68, 58], [56, 58], [56, 53], [60, 53]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                    ],
+                    "anchor": "center",
+                    "y": -14,
+                    "when": "$.cls",
+                    "is": "light"
+                  },
+                  {
+                    "type": "box",
+                    "w": 181,
+                    "h": 65,
+                    "children": [
+                      {"type": "polygon", "w": 181, "h": 65, "points": [[1, 42], [6, 32], [17, 22], [29, 18], [41, 18], [44, 14], [67, 14], [85, 23], [149, 22], [159, 6], [167, 6], [162, 25], [157, 35], [153, 35], [150, 27], [91, 34], [68, 47], [49, 51], [13, 51], [5, 48]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 181, "h": 65, "points": [[0, 1], [140, 1], [135, 4], [63, 4], [63, 16], [57, 16], [57, 4], [5, 4]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 181, "h": 65, "points": [[11, 56], [18, 59], [80, 59], [80, 61], [16, 61]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 181, "h": 65, "points": [[28, 48], [31, 48], [28, 59], [24, 59]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 181, "h": 65, "points": [[60, 48], [63, 47], [68, 59], [64, 59]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 181, "h": 65, "points": [[145, 11], [147, 10], [171, 30], [170, 32]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                      {"type": "polygon", "w": 181, "h": 65, "points": [[147, 31], [146, 29], [169, 10], [171, 12]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                    ],
+                    "anchor": "center",
+                    "y": -14,
+                    "when": "$.cls",
+                    "is": "heli"
+                  },
+                  {
+                    "type": "text",
+                    "bind": "$.air",
+                    "x": 0,
+                    "y": -2,
+                    "font_size": 15,
+                    "color": "#B3B9BE",
+                    "font": "semibold",
+                    "anchor": "bottom",
+                    "align": "center",
+                    "w": 345,
+                    "h": 21,
+                    "paper": {
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ],
+                "unless": "$.art"
+              }
+            ]
+          },
+          "following": [
+            {
+              "type": "box",
+              "w": 452,
+              "h": 194,
+              "children": [
+                {
+                  "type": "image",
+                  "x": 0,
+                  "y": 0,
+                  "w": 452,
+                  "h": 109,
+                  "bind": "plate1",
+                  "frame": false,
+                  "when": "$.art"
+                },
+                {
+                  "type": "text",
+                  "bind": "$.flight",
+                  "x": 0,
+                  "y": 110,
+                  "font_size": 25,
+                  "color": "#FFFFFF",
+                  "font": "display",
+                  "tabular": true,
+                  "paper": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                {
+                  "type": "text",
+                  "bind": "$.model",
+                  "x": 0,
+                  "y": 114,
+                  "font_size": 16,
+                  "color": "#B3B9BE",
+                  "font": "regular",
+                  "tabular": true,
+                  "paper": {
+                    "color": "#FFFFFF"
+                  },
+                  "align": "right",
+                  "anchor": "top-right",
+                  "w": 215,
+                  "h": 20
+                },
+                {
+                  "type": "text",
+                  "bind": "$.route",
+                  "x": 0,
+                  "y": 142,
+                  "font_size": 16,
+                  "color": "#FFFFFF",
+                  "font": "semibold",
+                  "tabular": true,
+                  "paper": {
+                    "color": "#FFFFFF"
+                  },
+                  "w": 452,
+                  "h": 23
+                },
+                {
+                  "type": "text",
+                  "bind": "$.alt",
+                  "x": 0,
+                  "y": 169,
+                  "font_size": 15,
+                  "color": "#B3B9BE",
+                  "font": "regular",
+                  "tabular": true,
+                  "paper": {
+                    "color": "#FFFFFF"
+                  }
+                },
+                {
+                  "type": "text",
+                  "bind": "$.where",
+                  "x": 0,
+                  "y": 169,
+                  "font_size": 15,
+                  "color": "#FFFFFF",
+                  "font": "semibold",
+                  "tabular": true,
+                  "paper": {
+                    "color": "#FFFFFF"
+                  },
+                  "align": "right",
+                  "anchor": "top-right"
+                },
+                {
+                  "type": "box",
+                  "w": 452,
+                  "h": 109,
+                  "children": [
+                    {
+                      "type": "box",
+                      "w": 299,
+                      "h": 76,
+                      "children": [
+                        {"type": "polygon", "w": 299, "h": 76, "points": [[0, 52], [5, 46], [15, 43], [26, 34], [40, 32], [228, 32], [240, 30], [273, 0], [285, 0], [277, 31], [297, 27], [299, 30], [276, 38], [238, 50], [208, 55], [38, 58], [14, 57], [4, 55]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 299, "h": 76, "points": [[120, 48], [200, 18], [217, 15], [156, 51], [144, 64], [112, 64], [109, 59], [109, 51]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                      ],
+                      "anchor": "center",
+                      "y": -14,
+                      "when": "$.cls",
+                      "is": "jet"
+                    },
+                    {
+                      "type": "box",
+                      "w": 380,
+                      "h": 76,
+                      "children": [
+                        {"type": "polygon", "w": 380, "h": 76, "points": [[0, 55], [2, 50], [14, 44], [25, 36], [45, 32], [284, 32], [298, 28], [338, 0], [357, 0], [344, 31], [379, 25], [378, 30], [344, 43], [284, 58], [251, 64], [62, 65], [24, 64], [6, 59]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 380, "h": 76, "points": [[150, 53], [271, 14], [264, 24], [202, 51], [188, 72], [175, 76], [147, 76], [144, 71], [144, 61]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 380, "h": 76, "points": [[205, 50], [233, 50], [230, 66], [222, 70], [204, 70], [202, 62]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                      ],
+                      "anchor": "center",
+                      "y": -14,
+                      "when": "$.cls",
+                      "is": "wide"
+                    },
+                    {
+                      "type": "box",
+                      "w": 256,
+                      "h": 76,
+                      "children": [
+                        {"type": "polygon", "w": 256, "h": 76, "points": [[0, 56], [8, 50], [20, 46], [32, 39], [46, 38], [184, 38], [198, 33], [224, 1], [256, 0], [254, 5], [238, 7], [232, 36], [239, 38], [177, 55], [154, 59], [28, 62], [6, 59]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 256, "h": 76, "points": [[66, 38], [75, 33], [115, 33], [154, 25], [160, 26], [128, 37], [144, 63], [124, 61], [103, 45], [74, 45]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 256, "h": 76, "points": [[65, 7], [69, 5], [70, 38], [69, 75], [65, 74], [64, 38]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 256, "h": 76, "points": [[56, 39], [64, 36], [83, 34], [93, 44], [64, 44]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                      ],
+                      "anchor": "center",
+                      "y": -14,
+                      "when": "$.cls",
+                      "is": "prop"
+                    },
+                    {
+                      "type": "box",
+                      "w": 178,
+                      "h": 76,
+                      "children": [
+                        {"type": "polygon", "w": 178, "h": 76, "points": [[0, 42], [10, 37], [38, 34], [55, 19], [86, 19], [107, 31], [144, 33], [163, 5], [172, 5], [170, 33], [178, 33], [178, 36], [152, 39], [78, 49], [63, 55], [18, 50], [10, 45]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 178, "h": 76, "points": [[30, 15], [127, 15], [120, 20], [84, 23], [58, 49], [53, 49], [74, 21], [31, 20]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 178, "h": 76, "points": [[7, 17], [10, 21], [10, 63], [7, 66]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 178, "h": 76, "points": [[19, 48], [23, 49], [26, 62], [32, 62], [32, 66], [19, 66], [19, 62], [24, 62]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 178, "h": 76, "points": [[59, 53], [66, 53], [75, 62], [80, 62], [80, 68], [65, 68], [65, 62], [70, 62]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                      ],
+                      "anchor": "center",
+                      "y": -14,
+                      "when": "$.cls",
+                      "is": "light"
+                    },
+                    {
+                      "type": "box",
+                      "w": 211,
+                      "h": 76,
+                      "children": [
+                        {"type": "polygon", "w": 211, "h": 76, "points": [[1, 49], [7, 38], [20, 26], [34, 21], [48, 21], [51, 17], [78, 17], [100, 27], [175, 26], [186, 7], [195, 7], [190, 30], [184, 40], [179, 40], [176, 32], [107, 39], [80, 55], [57, 59], [15, 59], [6, 56]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 211, "h": 76, "points": [[0, 1], [164, 1], [158, 5], [74, 5], [74, 19], [66, 19], [66, 5], [6, 5]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 211, "h": 76, "points": [[13, 65], [21, 69], [94, 69], [94, 71], [19, 71]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 211, "h": 76, "points": [[33, 56], [37, 56], [33, 69], [28, 69]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 211, "h": 76, "points": [[70, 56], [74, 55], [80, 69], [75, 69]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 211, "h": 76, "points": [[170, 13], [172, 12], [200, 36], [198, 38]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}},
+                        {"type": "polygon", "w": 211, "h": 76, "points": [[172, 37], [171, 34], [197, 12], [200, 14]], "fill": "#9CA5AD", "paper": {"fill": "#FFFFFF"}}
+                      ],
+                      "anchor": "center",
+                      "y": -14,
+                      "when": "$.cls",
+                      "is": "heli"
+                    },
+                    {
+                      "type": "text",
+                      "bind": "$.air",
+                      "x": 0,
+                      "y": -2,
+                      "font_size": 15,
+                      "color": "#B3B9BE",
+                      "font": "semibold",
+                      "anchor": "bottom",
+                      "align": "center",
+                      "w": 452,
+                      "h": 21,
+                      "paper": {
+                        "color": "#FFFFFF"
+                      }
+                    }
+                  ],
+                  "unless": "$.art"
+                }
+              ]
+            }
+          ],
+          "empty": {
+            "type": "box",
+            "w": 452,
+            "h": 99,
+            "children": [
+              {
+                "type": "text",
+                "text": "OVERHEAD",
+                "x": 0,
+                "y": 1,
+                "font_size": 12,
+                "color": "#FFB859",
+                "font": "semibold",
+                "tabular": true,
+                "paper": {
+                  "color": "#FFFFFF"
+                },
+                "letter_space": 2,
+                "anchor": "top",
+                "align": "center"
+              },
+              {
+                "type": "text",
+                "text": "Clear skies",
+                "x": 0,
+                "y": 26,
+                "font_size": 30,
+                "color": "#FFFFFF",
+                "font": "display",
+                "tabular": true,
+                "paper": {
+                  "color": "#FFFFFF"
+                },
+                "anchor": "top",
+                "align": "center",
+                "when": "state",
+                "is": "empty"
+              },
+              {
+                "type": "text",
+                "text": "Waiting for a reading",
+                "x": 0,
+                "y": 26,
+                "font_size": 25,
+                "color": "#FFFFFF",
+                "font": "display",
+                "tabular": true,
+                "paper": {
+                  "color": "#FFFFFF"
+                },
+                "anchor": "top",
+                "align": "center",
+                "unless": "state",
+                "is": "empty"
+              },
+              {
+                "type": "text",
+                "text": "No aircraft within 25 km",
+                "x": 0,
+                "y": 72,
+                "font_size": 16,
+                "color": "#B3B9BE",
+                "font": "regular",
+                "tabular": true,
+                "paper": {
+                  "color": "#FFFFFF"
+                },
+                "anchor": "top",
+                "align": "center",
+                "when": "state",
+                "is": "empty"
+              }
+            ],
+            "anchor": "center"
+          }
+        },
+        {
+          "type": "box",
+          "w": 78,
+          "h": 78,
+          "children": [
+            {
+              "type": "box",
+              "w": 56,
+              "h": 56,
+              "children": [],
+              "border": "#80858A",
+              "border_width": 1,
+              "radius": "full",
+              "anchor": "center",
+              "paper": {
+                "border": "#FFFFFF"
+              }
+            },
+            {
+              "type": "text",
+              "text": "N",
+              "x": 0,
+              "y": -3,
+              "font_size": 11,
+              "color": "#B3B9BE",
+              "font": "semibold",
+              "tabular": true,
+              "paper": {
+                "color": "#FFFFFF"
+              },
+              "anchor": "top",
+              "align": "center"
+            },
+            {"type": "polygon", "w": 78, "h": 78, "points": [[39, 39], [42, 39], [39, 14]], "fill": "#93989E", "paper": {"fill": "#FFFFFF"}},
+            {"type": "polygon", "w": 78, "h": 78, "points": [[39, 39], [41, 41], [51, 27]], "fill": "#93989E", "paper": {"fill": "#FFFFFF"}},
+            {"type": "polygon", "w": 78, "h": 78, "points": [[39, 39], [39, 42], [64, 39]], "fill": "#93989E", "paper": {"fill": "#FFFFFF"}},
+            {"type": "polygon", "w": 78, "h": 78, "points": [[39, 39], [37, 41], [51, 51]], "fill": "#93989E", "paper": {"fill": "#FFFFFF"}},
+            {"type": "polygon", "w": 78, "h": 78, "points": [[39, 39], [36, 39], [39, 64]], "fill": "#93989E", "paper": {"fill": "#FFFFFF"}},
+            {"type": "polygon", "w": 78, "h": 78, "points": [[39, 39], [37, 37], [27, 51]], "fill": "#93989E", "paper": {"fill": "#FFFFFF"}},
+            {"type": "polygon", "w": 78, "h": 78, "points": [[39, 39], [39, 36], [14, 39]], "fill": "#93989E", "paper": {"fill": "#FFFFFF"}},
+            {"type": "polygon", "w": 78, "h": 78, "points": [[39, 39], [41, 37], [27, 27]], "fill": "#93989E", "paper": {"fill": "#FFFFFF"}},
+            {
+              "type": "each",
+              "bind": "marks",
+              "w": 56,
+              "h": 56,
+              "anchor": "center",
+              "max": 12,
+              "place": {
+                "bearing": "$.b",
+                "distance": "$.d",
+                "range": 25,
+                "by": "$.key",
+                "ease": 800,
+                "fade": 800
+              },
+              "item": {
+                "type": "box",
+                "w": 4,
+                "h": 4,
+                "children": [],
+                "fill": "#FFFFFF",
+                "radius": "full"
+              }
+            },
+            {
+              "type": "each",
+              "bind": "marks",
+              "w": 56,
+              "h": 56,
+              "anchor": "center",
+              "max": 1,
+              "place": {
+                "bearing": "$.b",
+                "distance": "$.d",
+                "range": 25,
+                "by": "$.key",
+                "ease": 800,
+                "fade": 800
+              },
+              "item": {
+                "type": "box",
+                "w": 9,
+                "h": 9,
+                "children": [],
+                "fill": "#FFB859",
+                "paper": {
+                  "fill": "#000000"
+                },
+                "radius": "full",
+                "border": "#FFFFFF",
+                "border_width": 1
+              }
+            }
+          ],
+          "x": 370,
+          "y": 59
+        },
+        {
+          "type": "box",
+          "w": 452,
+          "h": 1,
+          "children": [],
+          "x": 0,
+          "y": 244,
+          "fill": "#343739",
+          "paper": {
+            "fill": "#FFFFFF"
+          },
+          "when": "marks.1.d"
+        }
+      ],
+      "anchor": "center"
+    }
+  ]
+}

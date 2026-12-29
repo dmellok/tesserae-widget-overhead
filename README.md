@@ -48,6 +48,10 @@ The same Qantas 737 in each of them. There is also **Build my own** (medium, per
 
 <sub>Painted by Nano Banana from "Qantas 737-800 landing runway 03" by Jordan Vuong (CC BY 2.0). The Qantas livery and marks belong to Qantas.</sub>
 
+## Native screens
+
+The Cluster layout also ships a native face: a card and pages a control panel draws on the screen itself. Add it from **Add → Native widgets** in the control panel editor. The closest aircraft is drawn large on black with the next two below, and on a lit screen an aircraft fades in as it comes into range. It reuses paintings the widget has already saved and never starts a new painting; an aircraft with no painting is drawn as a plain silhouette of its type. Needs Tesserae 0.585.0 or later and a screen whose firmware has the matching renderer. Not yet seen on a glass.
+
 ## How it works
 
 1. **Where the aircraft are.** adsb.lol, a community ADS-B aggregator that needs no key, with adsb.fi as a fallback; your own readsb, dump1090 or tar1090 receiver; or [radixwave](https://radixwave.com/docs/), the API behind adsb.win, with an API key of your own and, if you like, an area of your own. Optionally, everything that passed since the last render rather than one moment of it.

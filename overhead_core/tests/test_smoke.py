@@ -3052,3 +3052,31 @@ def test_airport_data_out_of_reach_is_asked_again_in_an_hour(tmp_path, monkeypat
     assert 3500 < left <= 3600, "an hour, not the month a plain 'none' is kept"
     asked.clear()
     assert A.photo_of("VH-ABC", tmp_path, "ua") == {} and asked == []
+
+
+def test_native_profiles_read_only(offline, tmp_path, monkeypatch):
+    def forbidden(*args, **kwargs):
+        pytest.fail("the native page must not open a painting queue")
+
+    opts = json.loads((ROOT / "overhead_cluster/plugin.json").read_text())["native"]["options"]
+    monkeypatch.setattr(P.ART, "open", forbidden)
+    if P.MASKS is not None:
+        monkeypatch.setattr(P.MASKS, "open", forbidden)
+    rows = cluster.fetch({**MELBOURNE, **opts}, SETTINGS, ctx=_ctx(tmp_path))["aircraft"]
+    assert rows and all(row["hex"] and row["plate_label"] for row in rows)
+    assert all(row["pic"] is None for row in rows)
+    assert [row["km"] for row in rows] == sorted(row["km"] for row in rows)
+
+    # A profile already on the shelf goes through the existing alpha cut.
+    row = rows[0]
+    key = P.key_for(
+        row["reg"] or row["cs"], opts["style"], view=row["view"],
+        fidelity="free", gear=A.gear_of(row["cls"], row["code"]),
+    )
+    shelf = P.ART.folder(tmp_path)
+    shelf.mkdir(exist_ok=True)
+    (shelf / f"{key}.jpg").write_bytes(_jpeg(paper=(252, 250, 246)))
+    found = cluster.fetch({**MELBOURNE, **opts}, SETTINGS, ctx=_ctx(tmp_path))
+    picture = found["aircraft"][0]["pic"]
+    assert picture["kind"] == "painting"
+    assert picture["src"].startswith("data:image/png;base64,")
