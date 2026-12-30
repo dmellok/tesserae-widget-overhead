@@ -3080,3 +3080,16 @@ def test_native_profiles_read_only(offline, tmp_path, monkeypatch):
     picture = found["aircraft"][0]["pic"]
     assert picture["kind"] == "painting"
     assert picture["src"].startswith("data:image/png;base64,")
+
+
+def test_native_cluster_settings_require_a_place_and_keep_the_row_limit_fixed():
+    manifest = json.loads((ROOT / "overhead_cluster/plugin.json").read_text())
+    native = manifest["native"]
+    settings = native["options"]["_face_settings"]
+    assert [key for key, required in settings.items() if required] == ["location"]
+    public = {o["name"]: o["type"] for o in manifest["cell_options"] if not o.get("secret")}
+    assert {name: public[name] for name in settings} == {
+        "location": "location_search", "radius_km": "select", "order": "select",
+        "include_ground": "boolean", "empty_sky": "select", "period": "select",
+    }
+    assert native["fields"]["flights"]["convert"]["limit"] == 3

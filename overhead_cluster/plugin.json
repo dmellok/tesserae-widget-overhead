@@ -1484,6 +1484,14 @@
   "native": {
     "every": 30,
     "options": {
+      "_face_settings": {
+        "location": true,
+        "radius_km": false,
+        "order": false,
+        "include_ground": false,
+        "empty_sky": false,
+        "period": false
+      },
       "radius_km": "25",
       "period": "now",
       "order": "nearest",
