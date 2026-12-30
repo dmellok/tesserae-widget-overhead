@@ -50,7 +50,13 @@ The same Qantas 737 in each of them. There is also **Build my own** (medium, per
 
 ## Native screens
 
-The Cluster layout also ships a native face: a card and pages a control panel draws on the screen itself. Add it from **Add → Native widgets** in the control panel editor. The closest aircraft is drawn large on black with the next two below, and on a lit screen an aircraft fades in as it comes into range. It reuses paintings the widget has already saved and never starts a new painting; an aircraft with no painting is drawn as a plain silhouette of its type. Needs Tesserae 0.585.0 or later and a screen whose firmware has the matching renderer. Not yet seen on a glass.
+The Cluster layout also ships a native face: a card and pages a control panel draws on the screen itself. Add it from **Add → Native widgets** in the control panel editor. The first aircraft in the chosen order is drawn large on black with the next two below, and on a lit screen an aircraft fades in as it comes into range. It reuses paintings the widget has already saved and never starts a new painting; an aircraft with no painting is drawn as a plain silhouette of its type. Needs Tesserae 0.585.0 or later and a screen whose firmware has the matching renderer. Not yet seen on a glass.
+
+On servers with widget settings, choose a place when adding the Cluster face.
+The app's place is filled in if available. Select the face later to change the
+place, radius, order, ground traffic, empty sky behaviour or time period.
+These settings are saved with the panel. The inspector shows the last reading
+or why the widget could not get one.
 
 ## How it works
 
